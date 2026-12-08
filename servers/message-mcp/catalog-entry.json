@@ -1,0 +1,141 @@
+{
+  "id": "message-mcp",
+  "displayName": "Messages",
+  "description": "Read and reply to your personal messages across WhatsApp, Telegram, Google Messages, Instagram, Messenger, LinkedIn, Slack and X from one server. Sends go through a policy gate with an audit log.",
+  "author": "SealGate",
+  "edison_hosted": true,
+  "category": "communication",
+  "tags": [
+    "messaging",
+    "whatsapp",
+    "telegram",
+    "instagram",
+    "linkedin",
+    "chat"
+  ],
+  "url": "https://message-mcp-production.up.railway.app/mcp",
+  "auth": "edison-jwt",
+  "icon": "message-mcp.svg",
+  "tools_configurations": {
+    "networks_list": {
+      "write_operation": false,
+      "read_private_data": false,
+      "read_untrusted_public_data": false,
+      "acl": "PUBLIC"
+    },
+    "accounts_list": {
+      "write_operation": false,
+      "read_private_data": true,
+      "read_untrusted_public_data": false,
+      "acl": "PRIVATE"
+    },
+    "policy_status": {
+      "write_operation": false,
+      "read_private_data": true,
+      "read_untrusted_public_data": false,
+      "acl": "PRIVATE"
+    },
+    "audit_log": {
+      "write_operation": false,
+      "read_private_data": true,
+      "read_untrusted_public_data": false,
+      "acl": "PRIVATE"
+    },
+    "account_login_status": {
+      "write_operation": false,
+      "read_private_data": true,
+      "read_untrusted_public_data": false,
+      "acl": "PRIVATE"
+    },
+    "chats_list": {
+      "write_operation": false,
+      "read_private_data": true,
+      "read_untrusted_public_data": true,
+      "acl": "PRIVATE"
+    },
+    "chats_search": {
+      "write_operation": false,
+      "read_private_data": true,
+      "read_untrusted_public_data": true,
+      "acl": "PRIVATE"
+    },
+    "chat_info": {
+      "write_operation": false,
+      "read_private_data": true,
+      "read_untrusted_public_data": true,
+      "acl": "PRIVATE"
+    },
+    "groups_list": {
+      "write_operation": false,
+      "read_private_data": true,
+      "read_untrusted_public_data": true,
+      "acl": "PRIVATE"
+    },
+    "group_members": {
+      "write_operation": false,
+      "read_private_data": true,
+      "read_untrusted_public_data": true,
+      "acl": "PRIVATE"
+    },
+    "messages_read": {
+      "write_operation": false,
+      "read_private_data": true,
+      "read_untrusted_public_data": true,
+      "acl": "PRIVATE"
+    },
+    "messages_search": {
+      "write_operation": false,
+      "read_private_data": true,
+      "read_untrusted_public_data": true,
+      "acl": "PRIVATE"
+    },
+    "media_download": {
+      "write_operation": false,
+      "read_private_data": true,
+      "read_untrusted_public_data": true,
+      "acl": "PRIVATE"
+    },
+    "messages_send": {
+      "write_operation": true,
+      "read_private_data": true,
+      "read_untrusted_public_data": false,
+      "acl": "PRIVATE"
+    },
+    "messages_reply": {
+      "write_operation": true,
+      "read_private_data": true,
+      "read_untrusted_public_data": false,
+      "acl": "PRIVATE"
+    },
+    "messages_react": {
+      "write_operation": true,
+      "read_private_data": false,
+      "read_untrusted_public_data": false,
+      "acl": "PRIVATE"
+    },
+    "media_send": {
+      "write_operation": true,
+      "read_private_data": true,
+      "read_untrusted_public_data": false,
+      "acl": "PRIVATE"
+    },
+    "account_login_start": {
+      "write_operation": true,
+      "read_private_data": true,
+      "read_untrusted_public_data": false,
+      "acl": "SECRET"
+    },
+    "account_login_submit": {
+      "write_operation": true,
+      "read_private_data": true,
+      "read_untrusted_public_data": false,
+      "acl": "SECRET"
+    },
+    "account_logout": {
+      "write_operation": true,
+      "read_private_data": true,
+      "read_untrusted_public_data": false,
+      "acl": "SECRET"
+    }
+  }
+}
