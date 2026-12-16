@@ -151,7 +151,11 @@
             "description": "True if the tool reads untrusted external content (web, scraped pages, third-party APIs)."
           },
           "acl": {
-            "enum": ["PUBLIC", "PRIVATE", "SECRET"],
+            "enum": [
+              "PUBLIC",
+              "PRIVATE",
+              "SECRET"
+            ],
             "description": "Sensitivity of the data this tool handles."
           }
         }
@@ -202,9 +206,21 @@
         ],
         "not": {
           "anyOf": [
-            { "required": ["command"] },
-            { "required": ["args"] },
-            { "required": ["env"] }
+            {
+              "required": [
+                "command"
+              ]
+            },
+            {
+              "required": [
+                "args"
+              ]
+            },
+            {
+              "required": [
+                "env"
+              ]
+            }
           ]
         }
       }
