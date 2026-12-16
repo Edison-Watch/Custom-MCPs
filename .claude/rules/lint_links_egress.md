@@ -14,7 +14,8 @@ dead.
 
 So inside the sandbox (`CLAUDE_CODE_REMOTE=true`, see `_in_claude_code_cloud()`)
 the script ignores every `http(s)://` link and checks local links only. Local
-runs and GitHub Actions CI have open egress and still check every external link.
+runs and GitHub Actions CI have open egress and still check every external link
+except those in `BOT_BLOCKED_DOMAINS`.
 
 - Don't add hosts to the environment's network allowlist to make a link pass.
   Allowlisting opens the host to *every* sandbox process (prompt-injected
