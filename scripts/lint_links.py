@@ -27,40 +27,12 @@ BOT_BLOCKED_DOMAINS = [
     r"https://railway\.com/deploy/.*",
 ]
 
-# Domains we deliberately keep OFF the Claude Code cloud sandbox network
-# allowlist because they are programmable endpoints (SSRF relays, RPC, package/
-# tool registries, render-and-share services) that widen the data-exfiltration
-# surface, not static docs. The sandbox egress proxy returns 403 for them, so we
-# skip them only when running inside the cloud sandbox. Normal CI (open egress)
-# still checks them for real. See `make lint_links` discussion / network policy.
-CLOUD_SANDBOX_IGNORES = [
-    r"https?://(www\.)?shields\.io(/|\?|$)",
-    r"https?://img\.shields\.io(/|\?|$)",
-    r"https?://rpc\.tempo\.xyz(/|\?|$)",
-    r"https?://registry\.modelcontextprotocol\.io(/|\?|$)",
-    r"https?://mcp\.gmailmcp\.com(/|\?|$)",
-    r"https?://carbon\.now\.sh(/|\?|$)",
-    r"https?://chalk\.ist(/|\?|$)",
-    r"https?://facilitator\.x402\.org(/|\?|$)",
-    r"https?://jules\.googleapis\.com(/|\?|$)",
-    r"https?://skills\.sh(/|\?|$)",
-    r"https?://banner\.godori\.dev(/|\?|$)",
-    r"https?://contrib\.rocks(/|\?|$)",
-    r"https?://(www\.)?render\.com(/|\?|$)",
-    r"https?://(www\.)?railway\.com(/|\?|$)",
-    # VS Code Marketplace is a publish surface (extension gallery API); keep it
-    # off the allowlist rather than grant standing egress for one convenience
-    # link to an extension page.
-    r"https?://marketplace\.visualstudio\.com(/|\?|$)",
-]
-
-# Files whose external links are deliberately not checked inside the cloud
-# sandbox. The research doc cites ~20 third-party news/vendor pages; rather than
-# widen the sandbox allowlist to all of them, we skip the file in the sandbox
-# only. Normal CI (open egress) still link-checks it.
-CLOUD_SANDBOX_IGNORE_FILES = [
-    "./docs/agentic_payment_protocols_research.md",
-]
+# Inside the Claude Code cloud sandbox, outbound HTTP goes through an allowlist
+# proxy that 403s most hosts, and some allowlisted hosts (github.com) still 403
+# sandbox traffic. External results there say nothing about whether a link is
+# dead, so the sandbox checks only local (relative) links. GitHub Actions CI and
+# local runs have open egress and still check every external link.
+CLOUD_SANDBOX_IGNORES = [r"https?://.*"]
 
 
 def _in_claude_code_cloud() -> bool:
@@ -114,9 +86,6 @@ def _build_cmd(extra_ignores: list[str]) -> list[str]:
         "-path",
         "*/node_modules/*",
     ]
-    if _in_claude_code_cloud():
-        for path in CLOUD_SANDBOX_IGNORE_FILES:
-            find_cmd.extend(["-not", "-path", path])
 
     md_files = (
         subprocess.run(
@@ -147,8 +116,7 @@ def main() -> int:
     if _in_claude_code_cloud():
         print(
             "Claude Code cloud sandbox detected (CLAUDE_CODE_REMOTE=true): "
-            "skipping egress-restricted, exfil-sensitive domains that are kept "
-            "off the network allowlist. These are still checked in normal CI.",
+            "checking local links only. External links are checked in CI.",
             file=sys.stderr,
         )
         ignores.extend(CLOUD_SANDBOX_IGNORES)
