@@ -8,6 +8,9 @@ on:
       - '**.ts'
       - '**.tsx'
 
+permissions:
+  contents: read
+
 jobs:
   check-folder-sizes:
     name: Folder File Count Limit

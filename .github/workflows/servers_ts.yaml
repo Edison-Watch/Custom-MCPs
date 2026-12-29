@@ -16,6 +16,9 @@ on:
       - '.github/workflows/servers_ts.yaml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   # Modules under shared/ (auth/JWKS, ...) are bundled into every server, and
   # their suites live beside them: run once here rather than per server.
