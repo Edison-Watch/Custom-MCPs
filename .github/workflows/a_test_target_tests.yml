@@ -19,6 +19,9 @@ on:
         required: false
         default: 'staging'
 
+permissions:
+  contents: read
+
 jobs:
   target_tests:
     if: github.event_name == 'pull_request' || github.event.pull_request == null

@@ -18,6 +18,9 @@ on:
       - '.github/workflows/agents_validate.yaml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   agents_validate:
     runs-on: ubuntu-latest
