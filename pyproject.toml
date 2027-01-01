@@ -68,7 +68,7 @@ dependencies = [
     "starlette>=0.40.0",
     "google-api-python-client>=2.198.0",
     "google-auth>=2.53.0",
-    "psycopg2-binary>=2.9.12",
+    "psycopg2-binary>=2.9.13",
     "rank-bm25>=0.2.2",
     "sse-starlette>=3.4.5",
 ]
